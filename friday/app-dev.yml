@@ -1,0 +1,25 @@
+apiVersion: v1
+
+kind: Pod
+
+metadata:
+  name: dev-test
+  namespace: test-friday
+
+spec:
+  containers:
+  - name: love
+    image: nginx
+
+    env:
+    - name: BRO
+      valueFrom:
+        configMapKeyRef:
+          name: app-dev
+          key: env
+
+    - name: love
+      valueFrom:
+        configMapKeyRef:
+          name: app-dev
+          key: db_host

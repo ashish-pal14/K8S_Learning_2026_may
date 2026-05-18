@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+
+kind: ReplicaSet
+
+metadata:
+  name: nginx-rhello-world-cona
+  namespace: test-thursday
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      ashish: pal22
+
+  template:
+    metadata:
+      labels:
+        ashish: pal22
+
+    spec:
+      containers:
+      - name: hellodcs
+        image: hello-world:nanoserver-ltsc2025

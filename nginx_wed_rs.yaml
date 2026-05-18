@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+
+kind: ReplicaSet
+
+metadata:
+  name: nginx-rs-wed-test2
+  namespace: test-wednesday
+
+spec:
+  replicas: 4 
+
+  selector:
+    matchLabels:
+      appname: shivam
+
+  template:
+    metadata:
+      labels:
+        appname: shivam
+
+    spec:
+      containers:
+      - name: nginx-image
+        image: nginx:alpine

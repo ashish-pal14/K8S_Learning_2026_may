@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+
+kind: ReplicaSet
+
+
+metadata:
+  name: broken-nginx
+  namespace: goignto-break 
+
+
+spec:
+  replicas: 10
+
+  selector:
+    matchLabels:
+      broke: nginx
+
+  template:
+    metadata:
+      labels:
+        broke: nginx
+
+    spec:  
+      containers:
+      - name: broken-things
+        image: nginx-alipne

@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: broken-app
+  namespace: test-friday
+
+spec:
+  containers:
+    - name: app
+      image: nginx
+
+      env:
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: app-dev
+              key: db_host

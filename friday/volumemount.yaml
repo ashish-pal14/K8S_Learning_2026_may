@@ -1,0 +1,22 @@
+apiVersion: v1
+
+kind: Pod
+
+metadata:
+  name: volumerschecker
+
+
+
+spec:
+  containers:
+    - name: checkhime
+      image: httpd
+
+      volumeMounts:
+        - name: config-volume
+          mountPath: /var/log
+
+  volumes:
+    - name: config-volume
+      configMap:
+        name: app-dev

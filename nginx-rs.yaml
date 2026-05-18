@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+
+kind: ReplicaSet
+
+metadata:
+  name: nginx-test-replication
+  namespace: test-wednesday
+
+spec:
+  replicas: 4
+
+  selector:
+    matchLabels:
+      app: nginx-rs
+
+  template:
+    metadata:
+      labels:
+        app: nginx-rs
+    spec:
+      containers:
+      - name: nginx
+        image: nginx    
+

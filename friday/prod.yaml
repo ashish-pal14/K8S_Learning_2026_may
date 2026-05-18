@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+
+
+kind: Deployment
+
+metadata:
+  name: deployer1
+
+spec:
+  replicas: 3 
+
+  selector:
+    matchLabels:
+      app: ashish
+
+  template:
+    metadata:
+      labels:
+        app: ashish
+
+    spec:
+      containers:
+        - name : babloo
+          image: httpd
+
+
+          envFrom:
+            - configMapRef:
+                name:  backend-config
+

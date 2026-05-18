@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+
+metadata:
+  name: pod-reader-limited
+  namespace: security-lab
+
+subjects:
+- kind: ServiceAccount
+  name: dev-user
+  namespace: security-lab
+
+roleRef:
+  kind: ClusterRole
+  name: pod-reader-global
+  apiGroup: rbac.authorization.k8s.io

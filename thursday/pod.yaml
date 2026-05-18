@@ -1,0 +1,28 @@
+apiVersion: v1
+
+
+kind: Pod
+
+
+metadata:
+  name: pod-creating
+  namespace: 
+
+spec:
+  containers:
+  - name: pizza
+    image: busybox
+    command: ["sh" , "-c" , "sleep 3000"]
+
+    env:
+    - name: check
+      valueFrom:
+        configMapKeyRef:
+          name: app-pizzza
+          key: CHECK
+
+    - name: order
+      valueFrom:
+        configMapKeyRef:
+          name: app-pizzza
+          key: ORDER

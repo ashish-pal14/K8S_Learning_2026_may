@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: readiness-demo
+  labels:
+    app: readiness-demo
+
+spec:
+  containers:
+    - name: app
+      image: nginx
+
+      command:
+        - sh
+        - -c
+        - |
+          sleep 30
+          touch /tmp/ready
+          nginx -g 'daemon off;'
+
+      readinessProbe:
+        exec:
+          command:
+            - cat
+            - /tmp/ready
+
+        initialDelaySeconds: 5
+        periodSeconds: 5
